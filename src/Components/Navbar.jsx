@@ -1,6 +1,9 @@
+import { useRef } from "react";
+
 export default function Navbar() {
+  const navGreenRef = useRef(null)
   return (
-    <div className="w-full fixed p-4 flex justify-between items-center top-0 z-10">
+    <div className="w-full fixed  flex justify-between items-center top-0 z-50">
       <div>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -14,9 +17,19 @@ export default function Navbar() {
           ></path>
         </svg>
       </div>
-      <div className="">
-        
-      </div>
+       <div onMouseEnter={() => {
+                navGreenRef.current.style.height = '100%'
+            }}
+                onMouseLeave={() => {
+                    navGreenRef.current.style.height = '0%'
+                }}
+                className='lg:h-14 h-10 bg-black lg:w-60 w-48 self-start cursor-pointer'>
+               <div ref={navGreenRef} className='bg-[#D3FD50] transition-all absolute top-0 h-0 w-full'></div>
+                <div className='relative h-full lg:px-12 px-8 flex flex-col justify-center items-end lg:gap-1.5 gap-0.5 group'>
+                    <div className="lg:w-18 w-12 h-1 bg-white group-hover:bg-black"></div>
+                    <div className="lg:w-10 w-6 h-1 bg-white group-hover:bg-black"></div>
+                </div>
+            </div>
     </div>
   );
 }
